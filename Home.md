@@ -1,0 +1,1 @@
+Welcome to the ch8go wiki! This documentation focuses on the internal architecture, design decisions, and development workflow of the emulator. For general information and basic usage, refer to the README.
