@@ -45,20 +45,20 @@ CHIP-8 does not have a single, authoritative specification. Over time, multiple 
 
 As a result, correct behavior depends on the targeted variant, and some instructions are inherently ambiguous without additional context.
 
-### CHIP-8
-Original instruction set and execution model.
+### Common Variants
+- **CHIP-8**: Original instruction set and execution model.
 
-### SUPER-CHIP (SCHIP)
-- Extends CHIP-8 with:
-- Higher resolution mode
-- Additional instructions
-- Scrolling and display control
+- **SUPER-CHIP (SCHIP)**:
+  - Extends CHIP-8 with:
+  - Higher resolution mode
+  - Additional instructions
+  - Scrolling and display control
 
-### XO-CHIP
+- **XO-CHIP**:
 Further extends SCHIP with:
-- Larger memory
-- Extended audio and graphics features
-- Backward compatibility expectations
+  - Larger memory
+  - Extended audio and graphics features
+  - Backward compatibility expectations
 
 In addition to CHIP-8, SUPER-CHIP, and XO-CHIP, other historical and modern variants exist, including:
 - CHIP-48
@@ -75,7 +75,8 @@ Each variant may differ in instruction semantics, timing, memory behavior, or di
 - Sprite wrapping and clipping
 - Index register modification side effects
 - Program counter behavior on certain jumps
-- These differences are often referred to collectively as quirks.
+
+These differences are often referred to collectively as quirks.
 
 ### Related Pages
 
