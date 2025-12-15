@@ -14,7 +14,7 @@ The project follows a **Guest / Host / App** model:
 
 Implements the **pure CHIP-8 VM**, encapsulating all core components: CPU, memory, timers, display, sound, and input state.
 
-### Responsibilities:
+### Responsibilities
 - Instruction decoding and execution
 - Memory and registers
 - Timers (delay and sound)
@@ -31,7 +31,7 @@ Implements the **pure CHIP-8 VM**, encapsulating all core components: CPU, memor
 
 Contains reusable, platform-facing code shared across host applications. This package may depend on `pkg/chip8` and `pkg/db`.
 
-### Responsibilities:
+### Responsibilities
 - VM configuration and execution
 - Video and display utilities
 - ROM loading and filesystem helpers
@@ -44,7 +44,7 @@ This package exists to avoid duplication across `cmd/*` by centralizing common h
  
 Stores metadata about ROMs and platforms used to configure execution and to present information to the user. This package contains no emulator or application logic and is limited to data definition and querying.
 
-### Responsibilities:
+### Responsibilities
 - Stores ROM descriptions and metadata
 - Stores platform descriptions and its quirks
 - Stores default configuration per ROM and platform
@@ -54,13 +54,13 @@ Stores metadata about ROMs and platforms used to configure execution and to pres
 
 Each subdirectory under `cmd/` produces a standalone executable or build target. These packages act as application frontends, wiring together the emulation core, host infrastructure, and metadata database.
 
-### Responsibilities:
+### Responsibilities
 - CLI flag parsing and argument handling
 - Loading ROM and platform metadata
 - Sound output, video presentation, and input handling
 - Orchestrating execution flow
 
-### Frontends:
+### Frontends
 - **CLI**: Headless or terminal-based execution
 - **SDL2**: Desktop application with native windowing and input
 - **Ebiten**: Portable Go-based graphical frontend
