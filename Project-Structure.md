@@ -52,5 +52,18 @@ Stores metadata about ROMs and platforms used to configure execution and to pres
 
 ## `cmd/*` — Applications
 
-Each subdirectory under `cmd/` produces a standalone executable. No emulation logic. Minimal logic beyond orchestration.
-This keeps executables thin and predictable.
+Each subdirectory under `cmd/` produces a standalone executable or build target. These packages act as application frontends, wiring together the emulation core, host infrastructure, and metadata database.
+
+### Responsibilities:
+- CLI flag parsing and argument handling
+- Loading ROM and platform metadata
+- Sound output, video presentation, and input handling
+- Orchestrating execution flow
+
+### Frontends:
+- **CLI**: Headless or terminal-based execution
+- **SDL2**: Desktop application with native windowing and input
+- **Ebiten**: Portable Go-based graphical frontend
+- **WASM**: Web-based build target (browser / PWA)
+
+Each application reuses shared functionality from `pkg/host`, `pkg/chip8`, and `pkg/db`.
