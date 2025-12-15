@@ -29,7 +29,7 @@ Implements the **pure CHIP-8 VM**, encapsulating all core components: CPU, memor
 
 ## `pkg/host/` (Host) — Host Infrastructure
 
-Contains reusable, platform-facing code shared across host applications. This package may depend on `pkg/chip8` and `pkg/db`.
+Contains reusable, platform-facing code shared across host applications. This package depend on `pkg/chip8` and `pkg/db`.
 
 ### Responsibilities
 - VM configuration and execution
@@ -65,3 +65,8 @@ Each subdirectory under `cmd/` produces a standalone executable or build target.
 - **WASM**: Web-based build target (browser / PWA)
 
 Each application reuses shared functionality from `pkg/host`, `pkg/chip8`, and `pkg/db`.
+
+### Related Pages
+
+- [[CHIP-8 System Overview]]
+- [[Testing]]
