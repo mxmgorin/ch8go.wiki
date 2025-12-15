@@ -10,16 +10,16 @@ The project follows a **Guest / Host / App** model:
 
 # Packages
 
-## `pkg/chip8/` (Guest) — CHIP-8 VM
+## `pkg/chip8/` (Guest) — CHIP-8 virtual machine
 
-Implements the pure CHIP-8 virtual machine.
+Implements the **pure CHIP-8 VM**, encapsulating all core components: CPU, memory, timers, display, sound, and input state.
 
 **Responsibilities:**
 - Instruction decoding and execution
 - Memory and registers
-- Timers
+- Timers (delay and sound)
 - Display representation
-- Sound producer
+- Sound output generation
 - Input state
 
 **Does not depend on:**
@@ -29,7 +29,7 @@ Implements the pure CHIP-8 virtual machine.
 
 ## `pkg/host/` (Host) — Host Infrastructure
 
-Contains reusable, platform-facing code shared host applications, depends on pkg/chip8 and pkg/db
+Contains reusable, platform-facing code shared host applications, depends on `pkg/chip8` and `pkg/db`.
 
 **Responsibilities:**
 - VM configuration and execution timing
@@ -40,16 +40,12 @@ This package allows to avoid duplication across cmd/*.
 
 ## `pkg/db/` — Metadata database
  
-Stores information about ROMs and platforms used to configure execution.
+Stores information about ROMs and platforms used to configure execution. Contains no emulator or app logic. Provides utilities to querying data.
 
 **Responsibilities:**
-- ROM descriptions
-- Platform descriptions
-- Default configuration per ROM and platform
-
-**Characteristics:**
-- Data-oriented
-- No emulator logic
+- Stores ROM descriptions
+- Stores Platform descriptions
+- Stores default configuration per ROM and platform
 
 ## `cmd/*` — Applications
 
