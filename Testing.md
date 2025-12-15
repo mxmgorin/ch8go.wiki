@@ -16,11 +16,9 @@ Expected behavior is validated via deterministic output comparison using golden 
 
 # Golden Files
 
-Golden files represent the expected output of the emulator for a given ROM and configuration. Typically stored as PNG framebuffer screenshots.
+Golden files represent the expected output of the emulator for a given ROM and configuration. Typically stored as PNG framebuffer screenshots. Tests render a frame and compare it against the golden reference.
 
 **Location**: `testdata/golden/`  
-
-Tests render a frame and compare it against the golden reference.
 
 ## **Generation**
 
