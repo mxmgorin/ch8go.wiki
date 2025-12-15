@@ -29,23 +29,26 @@ Implements the **pure CHIP-8 VM**, encapsulating all core components: CPU, memor
 
 ## `pkg/host/` (Host) — Host Infrastructure
 
-Contains reusable, platform-facing code shared host applications, depends on `pkg/chip8` and `pkg/db`.
+Contains reusable, platform-facing code shared across host applications. This package may depend on `pkg/chip8` and `pkg/db`.
 
 **Responsibilities:**
-- VM configuration and execution timing
-- Video rendering utilities
-- ROM and Filesystem helpers
+- VM configuration and execution
+- Video and display utilities
+- ROM loading and filesystem helpers
 
-This package allows to avoid duplication across cmd/*.
+**Purpose**
+
+This package exists to avoid duplication across `cmd/*` by centralizing common host-side functionality.
 
 ## `pkg/db/` — Metadata database
  
-Stores information about ROMs and platforms used to configure execution. Contains no emulator or app logic. Provides utilities to querying data.
+Stores metadata about ROMs and platforms used to configure execution and to present information to the user. This package contains no emulator or application logic and is limited to data definition and querying.
 
 **Responsibilities:**
-- Stores ROM descriptions
-- Stores Platform descriptions
+- Stores ROM descriptions and metadata
+- Stores platform descriptions and its quirks
 - Stores default configuration per ROM and platform
+- Querying and filtering metadata
 
 ## `cmd/*` — Applications
 
