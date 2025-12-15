@@ -36,9 +36,7 @@ Contains reusable, platform-facing code shared across host applications. This pa
 - Video and display utilities
 - ROM loading and filesystem helpers
 
-**Purpose**
-
-This package exists to avoid duplication across `cmd/*` by centralizing common host-side functionality.
+This package allows to avoid duplication across `cmd/*` by centralizing common host-side functionality.
 
 ## `pkg/db/` — Metadata database
  
