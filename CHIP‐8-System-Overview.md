@@ -39,7 +39,11 @@ Although often referred to as a “language,” CHIP-8 is best understood as a *
 - Single sound signal triggered while the sound timer is non-zero
 - Actual audio output is platform-defined
 
-# Variants
+# Variants and Quirks
+
+CHIP-8 does not have a single, authoritative specification. Over time, multiple interpreters and extensions introduced behavioral differences, resulting in a family of related but incompatible variants.
+
+As a result, correct behavior depends on the targeted variant, and some instructions are inherently ambiguous without additional context.
 
 ### CHIP-8
 Original instruction set and execution model.
@@ -55,6 +59,23 @@ Further extends SCHIP with:
 - Larger memory
 - Extended audio and graphics features
 - Backward compatibility expectations
+
+In addition to CHIP-8, SUPER-CHIP, and XO-CHIP, other historical and modern variants exist, including:
+- CHIP-48
+- SUPER-CHIP 1.1
+- Legacy COSMAC VIP behavior
+
+Each variant may differ in instruction semantics, timing, memory behavior, or display handling.
+
+### Instruction Quirks
+
+**Common sources of divergence include:**
+- Shift instructions (8xy6, 8xyE)
+- Register load/store instructions (Fx55, Fx65)
+- Sprite wrapping and clipping
+- Index register modification side effects
+- Program counter behavior on certain jumps
+- These differences are often referred to collectively as quirks.
 
 ### Related Pages
 
