@@ -48,7 +48,7 @@ As a result, correct behavior depends on the targeted variant, and some instruct
 ### CHIP-8
 Original instruction set and execution model.
 
-## SUPER-CHIP (SCHIP)
+### SUPER-CHIP (SCHIP)
 - Extends CHIP-8 with:
 - Higher resolution mode
 - Additional instructions
