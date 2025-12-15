@@ -48,8 +48,8 @@ As a result, correct behavior depends on the targeted variant, and some instruct
 ### Common Variants
 - **CHIP-8**: Original instruction set and execution model.
 
-- **SUPER-CHIP (SCHIP)**:
-  - Extends CHIP-8 with:
+- **SUPER-CHIP 1.0 (SCHIP10)**:
+Extends CHIP-8 with:
   - Higher resolution mode
   - Additional instructions
   - Scrolling and display control
@@ -64,8 +64,9 @@ In addition to CHIP-8, SUPER-CHIP, and XO-CHIP, other historical and modern vari
 - CHIP-48
 - SUPER-CHIP 1.1
 - Legacy COSMAC VIP behavior
+- MEGA-CHIP8
 
-Each variant may differ in instruction semantics, timing, memory behavior, or display handling.
+Each variant may differ in instruction semantics, timing, memory behavior, or display handling. More about variants could be found [here](https://chip-8.github.io/extensions/)
 
 ### Instruction Quirks
 
