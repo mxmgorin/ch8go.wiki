@@ -49,5 +49,5 @@ Tests are executed in CI to ensure regressions are caught early.
 
 
 ### Related Pages
-- [[CHIP‐8 System Overview]]
+- [[CHIP‐8 System]]
 - [[Project Structure]]
