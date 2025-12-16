@@ -6,7 +6,7 @@ CHIP-8 is a simple interpreted virtual machine originally designed in the 1970s 
 
 Although often referred to as a “language,” CHIP-8 is best understood as a **virtual platform**.
 
-# Core Components
+# Components
 - CPU
   - 16 general-purpose 8-bit registers (V0–VF)
   - One 16-bit index register (I)
