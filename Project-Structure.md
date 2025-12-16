@@ -68,5 +68,5 @@ Each application reuses shared functionality from `pkg/host`, `pkg/chip8`, and `
 
 ### Related Pages
 
-- [[CHIP‐8 System Overview]]
+- [[CHIP‐8 System]]
 - [[Testing]]
