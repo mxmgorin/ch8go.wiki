@@ -12,7 +12,7 @@ The project follows a **Guest / Host / App** model:
 
 ## `pkg/chip8/` (Guest) — CHIP-8 virtual machine
 
-Implements the **pure CHIP-8 VM**, encapsulating all core components: CPU, memory, timers, display, sound, and input state.
+Implements the **pure CHIP-8 VM**, encapsulating all core components: CPU, memory, timers, display, sound, and input state. It is designed to be self-contained and independent of any application or frontend code. This approach keeps the virtual machine focused solely on correct emulation behavior and avoids coupling it to rendering, audio backends, or platform-specific logic.
 
 ### Responsibilities
 - Instruction decoding and execution
@@ -27,7 +27,12 @@ Implements the **pure CHIP-8 VM**, encapsulating all core components: CPU, memor
 - Rendering, audio, or filesystem
 - CLI or configuration parsing
 
-## `pkg/host/` (Host) — Host Infrastructure
+**As a result:**
+- The core can be reused across multiple frontends (WASM, SDL, CLI).
+- Application code remains free of emulation-specific complexity.
+- The emulator is easier to test, reason about, and maintain.
+
+## `pkg/host/` — Host Infrastructure
 
 Contains reusable, platform-facing code shared across host applications. This package depend on `pkg/chip8` and `pkg/db`.
 
