@@ -4,5 +4,5 @@ This wiki documents the **architecture**, **design decisions**, and **developmen
 
 ### Where to start
 - Read [[CHIP‐8 System]] for background on the platform and variants
-- Continue with [[Project Structure]] to understand package responsibilities and architectural boundaries
+- Continue with [[Project Structure]] to understand package responsibilities and the project architecture
 - See [[Testing]] to learn how correctness and regressions are validated
