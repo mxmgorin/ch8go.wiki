@@ -12,7 +12,9 @@ The project follows a **Guest / Host / App** model:
 
 ## `pkg/chip8/` (Guest) — CHIP-8 virtual machine
 
-Implements the **pure CHIP-8 VM**, encapsulating all core components: CPU, memory, timers, display, sound, and input state. It is designed to be self-contained and independent of any application or frontend code. This approach keeps the virtual machine focused solely on correct emulation behavior and avoids coupling it to rendering, audio backends, or platform-specific logic.
+This package implements a **pure, self-contained CHIP-8** virtual machine. All emulation logic is isolated from application and platform concerns, ensuring that the VM is responsible only for correct and deterministic emulation behavior.
+
+By avoiding any dependency on rendering, audio backends, operating system APIs, or configuration mechanisms, the VM remains portable and reusable across all host environments. This strict separation prevents frontend requirements from influencing emulation correctness and keeps the core easy to reason about.
 
 ### Responsibilities
 - Instruction decoding and execution
@@ -22,36 +24,32 @@ Implements the **pure CHIP-8 VM**, encapsulating all core components: CPU, memor
 - Sound output generation
 - Input state
 
-**Does not depend on:**
-- OS APIs
-- Rendering, audio, or filesystem
-- CLI or configuration parsing
+This design allows the same emulation core to be reused across multiple frontends (WASM, SDL, CLI) while keeping host applications thin and focused on platform-specific responsibilities. The VM remains straightforward to test, deterministic in behavior, and easier to maintain over time.
 
-**As a result:**
-- The core can be reused across multiple frontends (WASM, SDL, CLI).
-- Application code remains free of emulation-specific complexity.
-- The emulator is easier to test, reason about, and maintain.
+## `pkg/host/` — shared emulator runtime utilities
 
-## `pkg/host/` — Host Infrastructure
-
-Contains reusable, platform-facing code shared across host applications. This package depend on `pkg/chip8` and `pkg/db`.
+This package contains reusable, platform-facing code shared across all host applications. It depends on pkg/chip8 (guest VM) and pkg/db, and acts as the integration layer between the pure emulation core and concrete frontends.
 
 ### Responsibilities
-- VM configuration and execution
+- VM configuration and lifecycle management
+- Execution control (timing, stepping, pause/resume)
 - Video and display utilities
 - ROM loading and filesystem helpers
 
-This package allows to avoid duplication across `cmd/*` by centralizing common host-side functionality.
+**Design Rationale**
+By centralizing common host-side functionality in this package, frontend applications under cmd/* remain thin and focused on platform-specific concerns (UI, input, audio backends). This avoids code duplication, enforces consistent behavior across frontends, and simplifies maintenance.
 
 ## `pkg/db/` — Metadata database
  
 Stores metadata about ROMs and platforms used to configure execution and to present information to the user. This package contains no emulator or application logic and is limited to data definition and querying.
 
 ### Responsibilities
-- Stores ROM descriptions and metadata
-- Stores platform descriptions and its quirks
-- Stores default configuration per ROM and platform
-- Querying and filtering metadata
+- ROM metadata (quirks, tick rate, color palette, variant)
+- Platform and variant definitions
+- Metadata lookup and querying by ROM hash or identifier
+
+**Design Rationale**
+By isolating metadata into a dedicated package, configuration decisions are driven by declarative data rather than hardcoded logic. This keeps the emulation core and host code simpler, improves extensibility, and allows new ROMs or variants to be supported without modifying emulator behavior.
 
 ## `cmd/*` — Applications
 
