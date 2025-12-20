@@ -1,5 +1,15 @@
-This project uses a test-driven strategy using CHIP-8 test ROMs. The correctness is validated using output comparison (golden files).
-The goal of the testing system is to correctly detect differences between platform variations and catch regressions early making emulator changes safe.
+## Overview
+
+This page describes how correctness and regressions are tested in the CHIP-8 emulator.
+
+The goal of the testing system is to reliably detect differences across platform variations and to catch regressions early, making emulator changes safe and predictable.
+
+## Testing Strategy
+
+The project uses a test-driven strategy based on CHIP-8 test ROMs. Emulator correctness is validated through deterministic output comparison using golden files.
+
+ Golden file comparison was chosen to reliably detect visual regressions across platforms.
+Each test ROM is treated as part of the emulator’s behavioral contract and is executed automatically as part of the test suite.
 
 # Test ROMs
 
