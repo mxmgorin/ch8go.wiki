@@ -2,14 +2,24 @@
 
 This page describes how correctness and regressions are tested in the CHIP-8 emulator.
 
-The goal of the testing system is to reliably detect differences across platform variations and to catch regressions early, making emulator changes safe and predictable.
+Unlike many classic systems, CHIP-8 is not a single, strictly specified platform: it exists in numerous variants (CHIP-8, SCHIP, XO-CHIP, and others), each with its own historical quirks and behavioral differences. Even within “plain” CHIP-8, many instructions have multiple real-world interpretations.
+As a result, emulator correctness cannot be reduced to “one true behavior.” The goal of the testing system is therefore twofold:
+- Reliably detect regressions within a given configuration or variant.
+- Make differences between variants explicit, reproducible, and intentional.
+
+This makes emulator changes safe and predictable despite the inherent ambiguity of the platform.
 
 ## Testing Strategy
 
-The project uses a test-driven strategy based on CHIP-8 test ROMs. Emulator correctness is validated through deterministic output comparison using golden files.
+The testing is mostly implemented using test ROMs. But many test ROMs are interactive and expose multiple execution paths for different CHIP-8 variants and quirks. The test system therefore setups the emulator to the intended variand and injects scripted input events to select the intended mode at runtime.
 
- Golden file comparison was chosen to reliably detect visual regressions across platforms.
-Each test ROM is treated as part of the emulator’s behavioral contract and is executed automatically as part of the test suite.
+This allows a single ROM to validate several test cases by navigating its built-in menus automatically. The test harness deterministically drives these selections, ensuring that each variant is tested in a reproducible way without manual actions.
+
+The test results are validated using Golden file comparison. This was chosen because many CHIP-8 behaviors manifest visually and because it provides a robust way to detect subtle differences across platforms. This approach allows the test suite to:
+
+- Catch regressions early.
+- Verify that variant-specific quirks behave as intended.
+- Ensure that changes do not silently alter established behavior.
 
 # Test ROMs
 
