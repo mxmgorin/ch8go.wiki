@@ -36,8 +36,6 @@ This package contains reusable, platform-facing code shared across all host appl
 - Video and display utilities
 - ROM loading and filesystem helpers
 
-**Design Rationale**
-
 By centralizing common host-side functionality in this package, frontend applications under cmd/* remain thin and focused on platform-specific concerns (UI, input, audio backends). This avoids code duplication, enforces consistent behavior across frontends, and simplifies maintenance.
 
 ## `pkg/db/` — Metadata database
@@ -48,8 +46,6 @@ Stores metadata about ROMs and platforms used to configure execution and to pres
 - ROM metadata (quirks, tick rate, color palette, variant)
 - Platform and variant definitions
 - Metadata lookup and querying by ROM hash or identifier
-
-**Design Rationale**
 
 By isolating metadata into a dedicated package, configuration decisions are driven by declarative data rather than hardcoded logic. This keeps the emulation core and host code simpler, improves extensibility, and allows new ROMs or variants to be supported without modifying emulator behavior.
 
